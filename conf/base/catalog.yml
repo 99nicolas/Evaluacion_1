@@ -103,9 +103,17 @@ datos_sin_nulos:
   type: pickle.PickleDataSet
   filepath: data/02_intermediate/datos_sin_nulos.pkl
 
+datos_estandarizados:
+  type: pickle.PickleDataSet
+  filepath: data/02_intermediate/datos_estandarizados.pkl
+
 datos_sin_duplicados:
   type: pickle.PickleDataSet
   filepath: data/02_intermediate/datos_sin_duplicados.pkl
+
+datos_sin_outliers:
+  type: pickle.PickleDataSet
+  filepath: data/02_intermediate/datos_sin_outliers.pkl
 
 datos_validados:
   type: pickle.PickleDataSet

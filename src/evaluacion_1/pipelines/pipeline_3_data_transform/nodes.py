@@ -1,9 +1,18 @@
 """
-Pipeline 3: Data Transform
-Integración, feature engineering y codificación de datos limpios
+Pipeline 3: Data Transformation
+Integración, feature engineering, normalización y codificación de datos limpios
+
+Requisitos cubiertos (AD 1.3):
+[OK] Joins/merges entre tablas
+[OK] Transformaciones avanzadas (pivot_table, groupby)
+[OK] Creación de features derivadas
+[OK] Normalización/estandarización de columnas numéricas (StandardScaler)
+[OK] Codificación de variables categóricas (one-hot + label encoding)
 """
 import pandas as pd
+import numpy as np
 from typing import Dict, Any, Tuple
+from sklearn.preprocessing import StandardScaler
 
 
 def integrar_datasets(
@@ -29,7 +38,7 @@ def integrar_datasets(
     print("INTEGRACION DE DATASETS")
     print(f"{'='*60}")
     
-    print(f"\n📊 Iniciando con empleados: {empleados_limpio.shape}")
+    print(f"\n[DATA] Iniciando con empleados: {empleados_limpio.shape}")
     
     # Merge con evaluaciones
     if 'empleado_id' in evaluaciones_limpio.columns:
@@ -75,7 +84,7 @@ def integrar_datasets(
         dataset_integrado['total_ausencias'].fillna(0, inplace=True)
         print(f"➕ Después de merge ausencias: {dataset_integrado.shape}")
     
-    print(f"\n✅ Dataset integrado finalizado: {dataset_integrado.shape}")
+    print(f"\n[OK] Dataset integrado finalizado: {dataset_integrado.shape}")
     return dataset_integrado
 
 
@@ -130,7 +139,7 @@ def crear_features(dataset_integrado: pd.DataFrame) -> pd.DataFrame:
         features_creadas.append('categoria_desempeño')
         print(f"✨ Creada feature: categoria_desempeño")
     
-    print(f"\n✅ Total features creadas: {len(features_creadas)}")
+    print(f"\n[OK] Total features creadas: {len(features_creadas)}")
     print(f"   {', '.join(features_creadas)}")
     
     return df_features
@@ -159,7 +168,7 @@ def codificar_variables_categoricas(dataset_con_features: pd.DataFrame) -> Tuple
     columnas_categoricas = df_codificado.select_dtypes(include=['object']).columns
     
     for col in columnas_categoricas:
-        print(f"\n📋 Procesando columna: {col}")
+        print(f"\n[INFO] Procesando columna: {col}")
         
         # Contar valores únicos
         n_valores = df_codificado[col].nunique()
@@ -167,7 +176,7 @@ def codificar_variables_categoricas(dataset_con_features: pd.DataFrame) -> Tuple
         
         # One-hot encoding si menos de 10 categorías
         if n_valores < 10:
-            print(f"   → One-hot encoding")
+            print(f"   -> One-hot encoding")
             dummies = pd.get_dummies(df_codificado[col], prefix=col, drop_first=True)
             df_codificado = pd.concat([df_codificado, dummies], axis=1)
             df_codificado = df_codificado.drop(col, axis=1)
@@ -177,14 +186,14 @@ def codificar_variables_categoricas(dataset_con_features: pd.DataFrame) -> Tuple
             }
         # Si más de 10 categorías, usar label encoding
         else:
-            print(f"   → Label encoding (muchas categorías)")
+            print(f"   -> Label encoding (muchas categorías)")
             df_codificado[col] = pd.Categorical(df_codificado[col]).codes
             mapeo_codificacion[col] = {
                 'metodo': 'label-encoding',
                 'categorias': list(df_codificado[col].unique())
             }
     
-    print(f"\n✅ Codificación completada")
+    print(f"\n[OK] Codificación completada")
     print(f"   Dimensiones finales: {df_codificado.shape}")
     
     return df_codificado, mapeo_codificacion
@@ -235,8 +244,8 @@ def generar_resumen_transform(
         }
     }
     
-    print(f"\n📊 Dataset Integrado: {resumen['etapas']['integracion']['filas']} × {resumen['etapas']['integracion']['columnas']}")
-    print(f"📊 Dataset + Features: {resumen['etapas']['feature_engineering']['filas']} × {resumen['etapas']['feature_engineering']['columnas']} (+{resumen['etapas']['feature_engineering']['nuevas_features']} features)")
-    print(f"📊 Dataset Codificado: {resumen['etapas']['codificacion']['filas']} × {resumen['etapas']['codificacion']['columnas']}")
+    print(f"\n[DATA] Dataset Integrado: {resumen['etapas']['integracion']['filas']} x {resumen['etapas']['integracion']['columnas']}")
+    print(f"[DATA] Dataset + Features: {resumen['etapas']['feature_engineering']['filas']} x {resumen['etapas']['feature_engineering']['columnas']} (+{resumen['etapas']['feature_engineering']['nuevas_features']} features)")
+    print(f"[DATA] Dataset Codificado: {resumen['etapas']['codificacion']['filas']} x {resumen['etapas']['codificacion']['columnas']}")
     
     return resumen

@@ -32,7 +32,7 @@ def cargar_datos_raw(
         "ausencias": ausencias_raw,
     }
     
-    print("✓ Datos RAW cargados correctamente")
+    print("[OK] Datos RAW cargados correctamente")
     return datos
 
 
@@ -59,22 +59,22 @@ def exploracion_inicial(datos: Dict[str, pd.DataFrame]) -> Dict[str, Any]:
         print(f"{'='*60}")
         
         # Shape
-        print(f"\n📊 Dimensiones: {df.shape[0]} filas × {df.shape[1]} columnas")
+        print(f"\n[DATA] Dimensiones: {df.shape[0]} filas x {df.shape[1]} columnas")
         
         # Data types
-        print(f"\n📋 Tipos de datos:")
+        print(f"\n[INFO] Tipos de datos:")
         print(df.dtypes)
         
         # Head
-        print(f"\n👀 Primeras 5 filas:")
+        print(f"\n[VIEW] Primeras 5 filas:")
         print(df.head())
         
         # Describe
-        print(f"\n📈 Estadísticas descriptivas:")
+        print(f"\n[STAT] Estadísticas descriptivas:")
         print(df.describe())
         
         # Info
-        print(f"\n🔍 Información general:")
+        print(f"\n[SEARCH] Información general:")
         df.info()
         
         # Almacenar en diccionario
@@ -123,7 +123,7 @@ def deteccion_problemas_calidad(
         # 1. Valores nulos
         nulos = df.isnull().sum()
         if nulos.sum() > 0:
-            print(f"\n⚠️  VALORES NULOS encontrados:")
+            print(f"\n[WARN]  VALORES NULOS encontrados:")
             for col in nulos[nulos > 0].index:
                 count = nulos[col]
                 pct = (count / len(df)) * 100
@@ -136,13 +136,13 @@ def deteccion_problemas_calidad(
         # 2. Duplicados
         duplicados = df.duplicated().sum()
         if duplicados > 0:
-            print(f"\n⚠️  FILAS DUPLICADAS encontradas: {duplicados}")
+            print(f"\n[WARN]  FILAS DUPLICADAS encontradas: {duplicados}")
             problemas_dataset["duplicados"] = int(duplicados)
         
         # 3. Columnas vacías
         for col in df.columns:
             if df[col].isnull().all():
-                print(f"\n⚠️  COLUMNA VACÍA: {col}")
+                print(f"\n[WARN]  COLUMNA VACÍA: {col}")
                 problemas_dataset["columnas_vacias"].append(col)
         
         # 4. Alertas por tipo de dato
@@ -152,7 +152,7 @@ def deteccion_problemas_calidad(
                 max_len = df[col].astype(str).str.len().max()
                 if max_len > 1000:
                     alerta = f"Columna '{col}' contiene strings muy largos (max: {max_len} chars)"
-                    print(f"\n⚠️  {alerta}")
+                    print(f"\n[WARN]  {alerta}")
                     problemas_dataset["alertas"].append(alerta)
         
         problemas[nombre] = problemas_dataset
@@ -192,10 +192,10 @@ def generar_reporte_diagnostico(
     }
     
     print(f"\n{'='*60}")
-    print("📋 RESUMEN DEL REPORTE")
+    print("[INFO] RESUMEN DEL REPORTE")
     print(f"{'='*60}")
-    print(f"✓ Datasets cargados: {reporte['resumen']['datasets_cargados']}")
-    print(f"⚠️  Datasets con problemas: {reporte['resumen']['datasets_con_problemas']}")
+    print(f"[OK] Datasets cargados: {reporte['resumen']['datasets_cargados']}")
+    print(f"[WARN]  Datasets con problemas: {reporte['resumen']['datasets_con_problemas']}")
     print(f"🔔 Total de alertas: {reporte['resumen']['total_alertas']}")
     
     return reporte

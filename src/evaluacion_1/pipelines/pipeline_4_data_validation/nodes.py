@@ -44,7 +44,7 @@ def validar_integridad_datos(dataset_codificado: pd.DataFrame) -> Dict[str, Any]
         "estado": "VALIDACION EXITOSA" if dataset_codificado.isnull().sum().sum() == 0 else "REQUIERE REVISIÓN"
     }
     
-    print(f"\n✅ Dataset validado:")
+    print(f"\n[OK] Dataset validado:")
     print(f"   • Filas: {validaciones['dimensiones']['filas']}")
     print(f"   • Columnas: {validaciones['dimensiones']['columnas']}")
     print(f"   • Valores nulos: {validaciones['valores_nulos']['total']}")
@@ -110,18 +110,18 @@ def calcular_metricas_comparativas(
         }
     }
     
-    print(f"\n📊 Datos Raw:")
+    print(f"\n[DATA] Datos Raw:")
     print(f"   • Datasets: {metricas['datos_raw']['datasets']}")
     print(f"   • Filas totales: {metricas['datos_raw']['total_filas']}")
     print(f"   • Columnas totales: {metricas['datos_raw']['total_columnas']}")
     print(f"   • Nulos: {metricas['datos_raw']['total_nulos']} ({metricas['datos_raw']['porcentaje_nulos']:.2f}%)")
     
-    print(f"\n📊 Datos Finales:")
+    print(f"\n[DATA] Datos Finales:")
     print(f"   • Filas: {metricas['datos_finales']['filas']}")
     print(f"   • Columnas: {metricas['datos_finales']['columnas']}")
     print(f"   • Nulos: {metricas['datos_finales']['nulos']} ({metricas['datos_finales']['porcentaje_nulos']:.2f}%)")
     
-    print(f"\n📈 Cambios Realizados:")
+    print(f"\n[STAT] Cambios Realizados:")
     print(f"   • Filas eliminadas: {metricas['cambios']['filas_eliminadas']} ({metricas['cambios']['filas_eliminadas_pct']:.2f}%)")
     print(f"   • Columnas creadas: {metricas['cambios']['columnas_creadas']}")
     print(f"   • Nulos eliminados: {metricas['cambios']['nulos_eliminados']}")
@@ -166,14 +166,14 @@ def generar_reporte_calidad(
         "metricas_comparativas": metricas_comparativas,
         "score_calidad": max(0, round(calidad_score, 2)),
         "estado_general": {
-            "integridad": "✅ VALIDADA" if validaciones['valores_nulos']['total'] == 0 else "⚠️ REQUIERE REVISION",
-            "duplicados": "✅ SIN DUPLICADOS" if validaciones['duplicados']['total'] == 0 else "⚠️ DUPLICADOS ENCONTRADOS",
-            "tipos_datos": "✅ VALIDADOS"
+            "integridad": "[OK] VALIDADA" if validaciones['valores_nulos']['total'] == 0 else "[WARN] REQUIERE REVISION",
+            "duplicados": "[OK] SIN DUPLICADOS" if validaciones['duplicados']['total'] == 0 else "[WARN] DUPLICADOS ENCONTRADOS",
+            "tipos_datos": "[OK] VALIDADOS"
         },
         "recomendaciones": [
-            "✅ Dataset listo para análisis" if calidad_score >= 80 else "⚠️ Revisar áreas de baja calidad",
-            "✅ Todas las transformaciones completadas" if metricas_comparativas['cambios']['mejora_calidad_pct'] > 0 else "⚠️ No se detectó mejora",
-            "✅ Datos listos para modelamiento" if calidad_score >= 75 else "⚠️ Considerar limpieza adicional"
+            "[OK] Dataset listo para análisis" if calidad_score >= 80 else "[WARN] Revisar áreas de baja calidad",
+            "[OK] Todas las transformaciones completadas" if metricas_comparativas['cambios']['mejora_calidad_pct'] > 0 else "[WARN] No se detectó mejora",
+            "[OK] Datos listos para modelamiento" if calidad_score >= 75 else "[WARN] Considerar limpieza adicional"
         ]
     }
     
@@ -181,7 +181,7 @@ def generar_reporte_calidad(
     print("RESUMEN EJECUTIVO")
     print(f"{'='*60}")
     print(f"\n🎯 Score de Calidad: {reporte['score_calidad']}/100")
-    print(f"\n✅ Estado General:")
+    print(f"\n[OK] Estado General:")
     for key, value in reporte['estado_general'].items():
         print(f"   • {key.replace('_', ' ').title()}: {value}")
     print(f"\n💡 Recomendaciones:")
@@ -242,12 +242,12 @@ def generar_resumen_ejecutivo(
         }
     }
     
-    print(f"\n📊 DATASET FINAL:")
+    print(f"\n[DATA] DATASET FINAL:")
     print(f"   • Filas: {resumen['resultados_finales']['dataset_final']['filas']}")
     print(f"   • Columnas: {resumen['resultados_finales']['dataset_final']['columnas']}")
     print(f"   • Memoria: {resumen['resultados_finales']['dataset_final']['memoria_mb']:.2f} MB")
     
-    print(f"\n✅ CALIDAD DE DATOS:")
+    print(f"\n[OK] CALIDAD DE DATOS:")
     print(f"   • Score: {resumen['resultados_finales']['calidad_datos']['score']}/100")
     print(f"   • Nulos: {resumen['resultados_finales']['calidad_datos']['porcentaje_nulos']:.2f}%")
     
