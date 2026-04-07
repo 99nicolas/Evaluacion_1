@@ -2,3 +2,104 @@
 #
 # Documentation for this file format can be found in "The Data Catalog"
 # Link: https://docs.kedro.org/en/stable/catalog-data/introduction/#data-catalog
+
+# ============================================
+# DATOS RAW (entrada) - NO MODIFICAR
+# ============================================
+
+evaluaciones_raw: 
+  type: pandas.CSVDataset
+  filepath: data/01_raw/evaluaciones.csv
+
+empleados_raw: 
+  type: pandas.CSVDataset
+  filepath: data/01_raw/empleados.csv
+
+capacitaciones_raw: 
+  type: pandas.CSVDataset
+  filepath: data/01_raw/capacitaciones.csv
+
+ausencias_raw: 
+  type: pandas.CSVDataset
+  filepath: data/01_raw/ausencias.csv
+
+# ============================================
+# PIPELINE 1: DATA INGESTION - Salidas
+# ============================================
+
+reporte_diagnostico:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/diagnostico_inicial.json
+
+# ============================================
+# PIPELINE 2: DATA CLEANING - Salidas (intermediate)
+# ============================================
+
+empleados_limpio:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/empleados_limpio.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+evaluaciones_limpio:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/evaluaciones_limpio.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+ausencias_limpio:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/ausencias_limpio.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+capacitaciones_limpio:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/capacitaciones_limpio.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+# ============================================
+# PIPELINE 3: DATA TRANSFORM - Salidas (primary)
+# ============================================
+
+dataset_integrado:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/dataset_integrado.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+dataset_con_features:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/dataset_con_features.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+dataset_codificado:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/dataset_codificado.csv
+  save_args:
+    index: False
+    encoding: utf-8
+
+# ============================================
+# PIPELINE 4: DATA VALIDATION - Salidas (reporting)
+# ============================================
+
+reporte_validacion:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/validacion_final.json
+
+metricas_comparativas:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/metricas_comparativas.json
+
+reporte_calidad:
+  type: pandas.ExcelDataSet
+  filepath: data/08_reporting/reporte_calidad.xlsx
