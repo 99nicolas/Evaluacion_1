@@ -30,6 +30,30 @@ ausencias_raw:
 reporte_diagnostico:
   type: json.JSONDataSet
   filepath: data/08_reporting/diagnostico_inicial.json
+  save_args:
+    indent: 2
+
+# ============================================
+# PIPELINE 1 INTERMEDIATE OUTPUTS
+# ============================================
+
+datos_raw_cargados:
+  type: pickle.PickleDataSet
+  filepath: data/04_feature/datos_raw_cargados.pkl
+
+exploracion_datos_raw:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/exploracion_datos_raw.json
+  save_args:
+    indent: 2
+    default: str
+
+problemas_calidad_detectados:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/problemas_calidad_detectados.json
+  save_args:
+    indent: 2
+    default: str
 
 # ============================================
 # PIPELINE 2: DATA CLEANING - Salidas (intermediate)
@@ -64,6 +88,36 @@ capacitaciones_limpio:
     encoding: utf-8
 
 # ============================================
+# PIPELINE 2: DATA CLEANING - Salidas (intermediate)
+# ============================================
+
+datos_para_limpiar:
+  type: pickle.PickleDataSet
+  filepath: data/04_feature/datos_para_limpiar.pkl
+
+problemas_para_resolver:
+  type: json.JSONDataSet
+  filepath: data/04_feature/problemas_para_resolver.json
+
+datos_sin_nulos:
+  type: pickle.PickleDataSet
+  filepath: data/02_intermediate/datos_sin_nulos.pkl
+
+datos_sin_duplicados:
+  type: pickle.PickleDataSet
+  filepath: data/02_intermediate/datos_sin_duplicados.pkl
+
+datos_validados:
+  type: pickle.PickleDataSet
+  filepath: data/02_intermediate/datos_validados.pkl
+
+estadisticas_limpieza:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/estadisticas_limpieza.json
+  save_args:
+    indent: 2
+
+# ============================================
 # PIPELINE 3: DATA TRANSFORM - Salidas (primary)
 # ============================================
 
@@ -88,6 +142,18 @@ dataset_codificado:
     index: False
     encoding: utf-8
 
+mapeo_codificacion:
+  type: json.JSONDataSet
+  filepath: data/03_primary/mapeo_codificacion.json
+  save_args:
+    indent: 2
+
+resumen_transformacion:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/resumen_transformacion.json
+  save_args:
+    indent: 2
+
 # ============================================
 # PIPELINE 4: DATA VALIDATION - Salidas (reporting)
 # ============================================
@@ -95,11 +161,23 @@ dataset_codificado:
 reporte_validacion:
   type: json.JSONDataSet
   filepath: data/08_reporting/validacion_final.json
+  save_args:
+    indent: 2
 
 metricas_comparativas:
   type: json.JSONDataSet
   filepath: data/08_reporting/metricas_comparativas.json
+  save_args:
+    indent: 2
 
 reporte_calidad:
-  type: pandas.ExcelDataSet
-  filepath: data/08_reporting/reporte_calidad.xlsx
+  type: json.JSONDataSet
+  filepath: data/08_reporting/reporte_calidad.json
+  save_args:
+    indent: 2
+
+resumen_ejecutivo:
+  type: json.JSONDataSet
+  filepath: data/08_reporting/resumen_ejecutivo.json
+  save_args:
+    indent: 2
